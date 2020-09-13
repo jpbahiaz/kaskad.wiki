@@ -65,12 +65,34 @@ function createElement(
   mutatorCallback?: () => void
 ): HTMLElement | [ HTMLElement, elementMutator ]
 ```
-Create html element based on `nodeName` and apply other given properties to the element. Default return is a div element if no `nodeName` passed. If `mutatorCallback` argument is present, createElement returns an array with the created element and the element [mutator]() function.
+Create html element based on `nodeName` and apply other given properties to the element. Default return is a div element if no `nodeName` passed.
 ``` js
-const parent = document.querySelector('.parent')
-const childElement = document.createElement('span')
+// HTMLElement return
+const element = createElement({
+  nodeName: 'span',
+  innerText: 'createElement works!',
+  className: 'create-span bg-blue',
+})
 
-const sameChildElement = appendTo(parent)(childElement)
+console.log(element)
+// <span class="create-span bg-blue">createElement works!</span>
+```
+If `mutatorCallback` argument is present, createElement returns an array with the created element and the element [mutator](https://github.com/jpbahiaz/kaskad/wiki/Docs#mutator) function.
+``` js
+// HTMLElement return
+const element = createElement(
+  {
+    innerText: 'createElement with mutator works!',
+    className: 'create-div bg-black',
+  },
+  (el, prevEl) => { 
+    el.innerText = 'Change text with mutator'
+    console.log(el, prevEl)
+  }
+)
+
+console.log(element)
+// <span class="create-span bg-blue">createElement with mutator works!</span>
 ```
 ## mutate
 

@@ -87,7 +87,7 @@ const element = createElement({
   ]
 })
 ```
-If `mutatorCallback` argument is present, createElement returns an array with the created element and the element [mutator](https://github.com/jpbahiaz/kaskad/wiki/Docs#mutator) function.
+If `mutatorCallback` argument is present, createElement returns an array with the created element and the element [mutator](https://github.com/jpbahiaz/kaskad/wiki/Documentation#mutator) function.
 ``` js
 const [ element, mutateElement ] = createElement(
   {

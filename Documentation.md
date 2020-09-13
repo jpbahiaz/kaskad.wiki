@@ -5,7 +5,7 @@ function addListener(
   listener: EventListenerOrEventListenerObject
 ): <T extends HTMLElement>(element: T) => T
 ```
-Bind event listener to given element. Last call returns the element.
+Bind event listener to given element. The last call returns the element.
 ``` js
 const element = document.querySelector('.element')
 
@@ -19,7 +19,7 @@ function addListeners(
   listeners: [ string, EventListenerOrEventListenerObject ][]
 ): <T extends HTMLElement>(element: T) => T
 ```
-Bind event listeners to given element. Last call returns the element.
+Bind event listeners to given element. The last call returns the element.
 ``` js
 const element = document.querySelector('.element')
 
@@ -32,7 +32,7 @@ const sameElement = addListeners([
 ```js
 function appendAllTo<T extends HTMLElement>(parent: T): (elements: HTMLElement[]) => T
 ```
-Append element to given parent. Last call returns the parent.
+Append element to given parent. The last call returns the parent.
 ``` js
 const parent = document.querySelector('.parent')
 const child1 = document.createElement('label')
@@ -47,7 +47,7 @@ const sameParent = appendAllTo(parent)([
 ```js
 function appendTo(parent: HTMLElement): <T extends HTMLElement>(element: T) => T
 ```
-Append element to given parent. Last call returns the element.
+Append element to given parent. The last call returns the element.
 ``` js
 const parent = document.querySelector('.parent')
 const childElement = document.createElement('span')
@@ -108,7 +108,30 @@ mutateElement('innerText', 'Changing text with mutator!')
 // previous element: <span class="create-span bg-blue">createElement with mutator works!</span>
 ```
 ## mutate
+```js
+function mutate(prop: string, value: unknown): (entity: any) => any
+```
+Mutate a prop of the given entity with the passed value. The last call returns the mutated entity. Mutations are by reference to permit this function to work with DOM elements.
+``` js
+const person = { name: 'Zica', age: 21 }
+const samePerson = mutate('age', 22)(person)
 
+console.log(person, samePerson)
+// { name: 'Zica', age: 22 } { name: 'Zica', age: 22 }
+```
 ## mutator
+```js
+function mutator(
+  entity: any,
+  callback: (entity: any, prevEntity: any) => void
+): (prop: string, value: unknown) => any
+```
+Mutate a prop of the given entity with the passed value. The last call returns the mutated entity. Mutations are by reference to permit this function to work with DOM elements.
+``` js
+const person = { name: 'Zica', age: 21 }
+const samePerson = mutate('age', 22)(person)
 
+console.log(person, samePerson)
+// { name: 'Zica', age: 22 } { name: 'Zica', age: 22 }
+```
 ## removeListener

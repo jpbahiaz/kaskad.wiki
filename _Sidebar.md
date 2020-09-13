@@ -1,0 +1,8 @@
+- [addListener](https://github.com/jpbahiaz/kaskad/wiki/Docs#addlistener)
+- [addListeners](https://github.com/jpbahiaz/kaskad/wiki/Docs#addlisteners)
+- [appendAllTo](https://github.com/jpbahiaz/kaskad/wiki/Docs#appendallto)
+- [appendTo](https://github.com/jpbahiaz/kaskad/wiki/Docs#appendto)
+- [createElement](https://github.com/jpbahiaz/kaskad/wiki/Docs#createelement)
+- [mutate](https://github.com/jpbahiaz/kaskad/wiki/Docs#mutate)
+- [mutator](https://github.com/jpbahiaz/kaskad/wiki/Docs#mutator)
+- [removeListener](https://github.com/jpbahiaz/kaskad/wiki/Docs#removelistener)

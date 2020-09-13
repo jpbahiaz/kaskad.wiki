@@ -1,4 +1,4 @@
-- Documentation
+- [Documentation](https://github.com/jpbahiaz/kaskad/wiki/Documentation)
   - [addListener](https://github.com/jpbahiaz/kaskad/wiki/Docs#addlistener)
   - [addListeners](https://github.com/jpbahiaz/kaskad/wiki/Docs#addlisteners)
   - [appendAllTo](https://github.com/jpbahiaz/kaskad/wiki/Docs#appendallto)

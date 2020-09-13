@@ -126,13 +126,23 @@ function mutator(
   callback: (entity: any, prevEntity: any) => void
 ): (prop: string, value: unknown) => any
 ```
-Mutate a prop of the given entity with the passed value. The last call returns the mutated entity. Mutations are by reference to permit this function to work with DOM elements.
+Generate a mutator function that changes the referenced entity. On generated mutator call executes a callback giving as arguments the current entity and the previous entity. The last call returns the mutated entity.
 ``` js
-const person = { name: 'Zica', age: 21 }
-const samePerson = mutate('age', 22)(person)
+const personMutator = mutator(
+  { name: 'Zica', age: 22 },
+  (current, previous) => {
+    console.log('current: ', current)
+    console.log('previous: ', previous)
+  }
+)
 
-console.log(person, samePerson)
-// { name: 'Zica', age: 22 } { name: 'Zica', age: 22 }
+personMutator('name', 'Batman')
+// current: { name: 'Batman', age: 22 }
+// previous: { name: 'Zica', age: 22 }
+
+personMutator('age', 33)
+// current: { name: 'Batman', age: 33 }
+// previous: { name: 'Batman', age: 22 }
 ```
 ## removeListener
 ```js

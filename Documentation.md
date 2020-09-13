@@ -135,3 +135,17 @@ console.log(person, samePerson)
 // { name: 'Zica', age: 22 } { name: 'Zica', age: 22 }
 ```
 ## removeListener
+```js
+function removeListener(
+  event: string,
+  listener: EventListenerOrEventListenerObject
+): <T extends HTMLElement>(element: T) => T
+```
+Unbind event listener from given element. The last call returns the element.
+``` js
+const element = document.querySelector('.element')
+const logEvent = (event) => console.log(event)
+element.addEventListener('click', logEvent)
+
+const sameElement = removeListener('click', logEvent)(element)
+```

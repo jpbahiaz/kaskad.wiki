@@ -1,8 +1,11 @@
 ## addListener
 ```js
-function addListener(event: string, listener: EventListenerOrEventListenerObject): <T extends HTMLElement>(element: T) => T
+function addListener(
+  event: string,
+  listener: EventListenerOrEventListenerObject
+): <T extends HTMLElement>(element: T) => T
 ```
-Bind event listener to given element:
+Bind event listener to given element. Last call returns the element.
 ``` js
 const element = document.querySelector('.element')
 
@@ -12,9 +15,11 @@ const sameElement = addListener('click', (event) => {
 ```
 ## addListeners
 ```js
-function addListeners(listeners: [ string, EventListenerOrEventListenerObject ][]): <T extends HTMLElement>(element: T) => T
+function addListeners(
+  listeners: [ string, EventListenerOrEventListenerObject ][]
+): <T extends HTMLElement>(element: T) => T
 ```
-Bind event listeners to given element:
+Bind event listeners to given element. Last call returns the element.
 ``` js
 const element = document.querySelector('.element')
 
@@ -23,22 +28,11 @@ const sameElement = addListeners([
   [ 'mouseover', (event) => console.log('bound mouseover event!', event ],
 ])(element)
 ```
-## appendTo
-```js
-function appendTo(parent: HTMLElement): <T extends HTMLElement>(element: T) => T
-```
-Append element to given parent:
-``` js
-const parent = document.querySelector('.parent')
-const childElement = document.createElement('span')
-
-const sameChildElement = appendTo(parent)(childElement)
-```
 ## appendAllTo
 ```js
 function appendAllTo<T extends HTMLElement>(parent: T): (elements: HTMLElement[]) => T
 ```
-Append element to given parent:
+Append element to given parent. Last call returns the parent.
 ``` js
 const parent = document.querySelector('.parent')
 const child1 = document.createElement('label')
@@ -49,8 +43,35 @@ const sameParent = appendAllTo(parent)([
   child2
 ])
 ```
-## createElement
+## appendTo
+```js
+function appendTo(parent: HTMLElement): <T extends HTMLElement>(element: T) => T
+```
+Append element to given parent. Last call returns the element.
+``` js
+const parent = document.querySelector('.parent')
+const childElement = document.createElement('span')
 
+const sameChildElement = appendTo(parent)(childElement)
+```
+## createElement
+```js
+function createElement(
+  {
+    [index: string]: unknown;
+    nodeName: string;
+    listeners: [ string, EventListenerOrEventListenerObject ][]
+  },
+  mutatorCallback?: () => void
+): HTMLElement | [ HTMLElement, elementMutator ]
+```
+Create html element based on `nodeName` and apply other given properties to the element. Default return is a div element if no `nodeName` passed. If `mutatorCallback` argument is present, createElement returns an array with the created element and the element [mutator]() function.
+``` js
+const parent = document.querySelector('.parent')
+const childElement = document.createElement('span')
+
+const sameChildElement = appendTo(parent)(childElement)
+```
 ## mutate
 
 ## mutator
